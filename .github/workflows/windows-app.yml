@@ -79,14 +79,14 @@ jobs:
       - name: Install, upgrade and uninstall as a real standard Windows user
         if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.backend.outcome == 'success' }}
         shell: powershell
-        run: .\tests\Test-AppPackage.ps1 -SetupPath .\dist\Automatic-Music-Setup-0.2.0-beta.2.exe
+        run: .\tests\Test-AppPackage.ps1 -SetupPath .\dist\Automatic-Music-Setup-0.2.0-beta.3.exe
       - name: Publish tested beta installer and portable download
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: Automatic-Music-0.2.0-beta.2-Windows-x64-${{ matrix.os }}
+          name: Automatic-Music-0.2.0-beta.3-Windows-x64-${{ matrix.os }}
           path: |
-            dist/Automatic-Music-Setup-0.2.0-beta.2.exe
-            dist/Automatic-Music-0.2.0-beta.2-portable.zip
+            dist/Automatic-Music-Setup-0.2.0-beta.3.exe
+            dist/Automatic-Music-0.2.0-beta.3-portable.zip
             dist/SHA256SUMS.txt
             docs/WINDOWS-APP.md
           if-no-files-found: error
