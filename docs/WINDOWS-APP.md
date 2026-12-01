@@ -2,7 +2,7 @@
 
 Automatic Music is a small Windows application for scheduling YouTube playlists,
 choosing an output speaker, and adjusting sampling of long recordings. Version
-**0.2.0-beta.2** introduces the native app and a per-user installer.
+**0.2.0-beta.3** introduces the native app and a per-user installer.
 
 ## Supported Windows versions
 
@@ -14,7 +14,7 @@ Windows 10 has reached the end of standard security support. A supported Windows
 
 ## First-time setup
 
-1. Run **Automatic-Music-Setup-0.2.0-beta.2.exe** on Windows 10 version 2004 or later, or Windows 11, on an x64 (Intel/AMD) PC.
+1. Run **Automatic-Music-Setup-0.2.0-beta.3.exe** on Windows 10 version 2004 or later, or Windows 11, on an x64 (Intel/AMD) PC.
 2. Open **Automatic Music** from the Start menu. No account or activation key is needed.
 3. On **Setup**, install the playback components. Keep the internet connection
    available while MPV, yt-dlp and Deno download and are verified.
@@ -91,6 +91,33 @@ It does not silently import, overwrite or disable the older toolkit's tasks.
 If the older `Music - Morning` or `Music - Day Finisher` task is still enabled,
 disable it after verifying the new app to prevent duplicate music sessions.
 Keep the old installation until the new one has been tested with your speaker.
+
+## Reporting a problem
+
+Choose **Report a problem** in the left sidebar (also available from Advanced).
+If the main app cannot start, launch **Automatic Music - Report a problem**
+directly from the Windows Start menu. This standalone shortcut does not need
+working playlist settings or playback components.
+
+In the report window:
+
+1. Briefly describe the error and what you were doing.
+2. Review the editable report. Use **Update report** to refresh the log excerpt.
+3. Choose **Copy report** to paste it into a message, or **Save report** to create
+   a text file that you can send privately to the developer.
+4. **Open GitHub issue** opens the project's public issue page; paste or attach
+   the reviewed diagnostics there if you have a GitHub account.
+
+The report includes the app version, Windows build and the latest **48 KB each**
+from \`app.log\` and \`app.log.previous\`, when present. It does not collect
+\`settings.json\`, password files, playlist settings or listening-history files.
+Common URLs, user folder names, email addresses and credential patterns are
+redacted, but automatic redaction cannot guarantee removing every sensitive
+detail. **Read the report before sharing it.**
+
+No report is transmitted automatically; opening GitHub doesn't post a report.
+GitHub issues are public. If the user has no GitHub account or wants privacy,
+they should send the saved text file to their support contact instead.
 
 ## Uninstall
 
