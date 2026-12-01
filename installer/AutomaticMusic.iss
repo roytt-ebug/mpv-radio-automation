@@ -8,13 +8,13 @@
 [Setup]
 AppId={{AB9A4557-CEAB-4FA8-9044-5330EF7175DE}
 AppName=Automatic Music
-AppVersion=0.2.0-beta.2
-AppVerName=Automatic Music 0.2.0 beta 2
+AppVersion=0.2.0-beta.3
+AppVerName=Automatic Music 0.2.0 beta 3
 AppPublisher=Automatic Music contributors
 AppPublisherURL=https://github.com/roytt-ebug/mpv-radio-automation
 AppSupportURL=https://github.com/roytt-ebug/mpv-radio-automation/issues
 AppUpdatesURL=https://github.com/roytt-ebug/mpv-radio-automation/releases
-VersionInfoVersion=0.2.1.0
+VersionInfoVersion=0.2.2.0
 DefaultDirName={localappdata}\Programs\Automatic Music
 DefaultGroupName=Automatic Music
 DisableProgramGroupPage=yes
@@ -24,7 +24,7 @@ ArchitecturesAllowed=x64os
 ArchitecturesInstallIn64BitMode=x64os
 MinVersion=10.0.19041
 OutputDir={#ArtifactDir}
-OutputBaseFilename=Automatic-Music-Setup-0.2.0-beta.2
+OutputBaseFilename=Automatic-Music-Setup-0.2.0-beta.3
 SetupIconFile={#AppFiles}\AutomaticMusic.ico
 UninstallDisplayIcon={app}\AutomaticMusic.exe
 WizardStyle=modern
