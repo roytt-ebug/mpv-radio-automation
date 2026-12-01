@@ -10,7 +10,7 @@ The project uses **one MPV player**, yt-dlp for YouTube playback, and Windows Ta
 
 ## New: guided Windows desktop beta
 
-The **0.2.0-beta.1 desktop app** adds a per-user installer, automatic verified
+The **0.2.0-beta.3 desktop app** adds a per-user installer, automatic verified
 setup of MPV/yt-dlp/Deno, and a native settings window. Paste playlists, choose a
 speaker, save schedules and adjust sampling without editing scripts.
 
@@ -19,8 +19,8 @@ speaker, save schedules and adjust sampling without editing scripts.
 
 Download the installer from the artifacts of a successful **Build Windows app**
 run. A public stable release has not been published. The installer is named
-`Automatic-Music-Setup-0.2.0-beta.1.exe`; an optional portable ZIP is also built.
-Windows 11 x64 and internet access for the first component setup are required.
+`Automatic-Music-Setup-0.2.0-beta.3.exe`; an optional portable ZIP is also built.
+Windows 10 (version 2004+) or Windows 11 x64 and internet access for first-time component setup are required. The desktop app also includes a privacy-reviewed support-report tool.
 The app does not need a separate activation account.
 
 The instructions below describe the existing console toolkit, which remains
