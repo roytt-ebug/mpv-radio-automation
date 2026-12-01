@@ -105,7 +105,8 @@ namespace AutomaticMusic
 
         public ReportProblemForm(AppPaths paths)
         {
-            this.paths = paths ?? throw new ArgumentNullException("paths");
+            if (paths == null) throw new ArgumentNullException("paths");
+            this.paths = paths;
             Text = "Report a problem - Automatic Music";
             StartPosition = FormStartPosition.CenterScreen;
             ClientSize = new Size(790, 690);
