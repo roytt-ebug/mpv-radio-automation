@@ -30,7 +30,12 @@ if ($Child) {
         if (-not (Test-Path -LiteralPath $registry)) { throw 'Per-user Windows uninstall registration is missing.' }
         $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Automatic Music.lnk'
         if (-not (Test-Path -LiteralPath $shortcut)) { throw 'Start menu shortcut is missing.' }
-        $lines.Add('PASS: standard-user install, app files, Start menu shortcut and HKCU uninstall entry.')
+        $supportShortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Automatic Music - Report a problem.lnk'
+        if (-not (Test-Path -LiteralPath $supportShortcut)) { throw 'Start-menu support report shortcut is missing.' }
+        $wsh = New-Object -ComObject WScript.Shell
+        $shortcutTarget = $wsh.CreateShortcut($supportShortcut)
+        if ($shortcutTarget.Arguments -ne '--report-problem') { throw 'Support shortcut must launch standalone diagnostics mode.' }
+        $lines.Add('PASS: standard-user install, app files, normal and support shortcuts, and HKCU uninstall entry.')
         $ui = Start-Process -FilePath $exe -ArgumentList '--self-test' -Wait -PassThru
         if ($ui.ExitCode -ne 0) { throw 'Installed UI self-test failed.' }
         $lines.Add('PASS: installed native app starts and its UI self-test passes.')
@@ -68,6 +73,7 @@ if ($Child) {
         if (Test-Path -LiteralPath $exe) { throw 'Uninstall left the app executable behind.' }
         if (Test-Path -LiteralPath $registry) { throw 'Uninstall left its Windows registration behind.' }
         if (Test-Path -LiteralPath $shortcut) { throw 'Uninstall left its Start menu shortcut behind.' }
+        if (Test-Path -LiteralPath $supportShortcut) { throw 'Uninstall left its support shortcut behind.' }
         if ((Get-FileHash -LiteralPath $settings).Hash -ne $settingsHash -or (Get-FileHash -LiteralPath $history).Hash -ne $historyHash) { throw 'Uninstall changed retained settings or history.' }
         $lines.Add('PASS: standard-user uninstall removes app, shortcut and registration, retaining preferences/history.')
     } catch {
