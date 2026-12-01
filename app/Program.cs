@@ -14,7 +14,7 @@ namespace AutomaticMusic
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            bool fixture = args.Length > 0 && (args[0] == "--screenshot" || args[0] == "--screenshot-setup" || args[0] == "--screenshot-advanced" || args[0] == "--self-test" || args[0] == "--test-ui");
+            bool fixture = args.Length > 0 && (args[0] == "--screenshot" || args[0] == "--screenshot-setup" || args[0] == "--screenshot-advanced" || args[0] == "--self-test" || args[0] == "--test-ui" || args[0] == "--screenshot-report");
             if (fixture) return RunFixture(args);
             AppPaths paths = AppPaths.CreateDefault();
             RadioBackend backend = null;
@@ -68,9 +68,29 @@ namespace AutomaticMusic
             {
                 bool setup = args[0] == "--screenshot-setup";
                 bool advanced = args[0] == "--screenshot-advanced";
-                bool screenshot = args[0] == "--screenshot" || setup || advanced;
+                bool reportScreenshot = args[0] == "--screenshot-report";
+                bool screenshot = args[0] == "--screenshot" || setup || advanced || reportScreenshot;
                 if (screenshot && args.Length != 2) throw new ArgumentException("Supply a screenshot PNG path.");
                 if (!screenshot && args.Length != 1) throw new ArgumentException("Unexpected UI test arguments.");
+                if (reportScreenshot)
+                {
+                    string target = Path.GetFullPath(args[1]);
+                    Directory.CreateDirectory(Path.GetDirectoryName(target));
+                    var fixture = new AppPaths(AppDomain.CurrentDomain.BaseDirectory,
+                        Path.Combine(Path.GetTempPath(), "AutomaticMusic-UI-fixture-unused"));
+                    using (var form = new ReportProblemForm(fixture))
+                    {
+                        form.Show();
+                        Application.DoEvents();
+                        using (var bitmap = new Bitmap(form.Width, form.Height))
+                        {
+                            form.DrawToBitmap(bitmap, new Rectangle(Point.Empty, bitmap.Size));
+                            bitmap.Save(target, System.Drawing.Imaging.ImageFormat.Png);
+                        }
+                        form.Close();
+                    }
+                    return 0;
+                }
                 AppSettings sample = new AppSettings();
                 if (screenshot && !setup)
                 {
