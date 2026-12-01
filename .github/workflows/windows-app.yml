@@ -47,7 +47,7 @@ jobs:
           $app = Resolve-Path .\dist\AutomaticMusic\AutomaticMusic.exe
           $check = Start-Process -FilePath $app -ArgumentList '--self-test' -Wait -PassThru -RedirectStandardError artifacts/ui-self-test-errors.txt
           if ($check.ExitCode -ne 0) { Get-Content artifacts/ui-self-test-errors.txt; throw 'UI self-test failed.' }
-          foreach ($page in @('music','setup','advanced')) {
+          foreach ($page in @('music','setup','advanced','report')) {
             $mode = if ($page -eq 'music') { '--screenshot' } else { '--screenshot-' + $page }
             $png = Join-Path $pwd ('artifacts\Automatic-Music-' + $page + '.png')
             $errorFile = Join-Path $pwd ('artifacts\ui-error-' + $page + '.txt')
