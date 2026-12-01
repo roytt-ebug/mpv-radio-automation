@@ -640,7 +640,7 @@ namespace AutomaticMusic
                 componentSummary.ForeColor = ErrorInk;
                 installButton.Text = "Retry setup";
             }
-            MessageBox.Show(this, message, Product.Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(this, message + "\r\n\r\nTo share diagnostics, choose Report a problem and copy or save the reviewed report.", Product.Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void ApplyComponentStatus(ComponentStatus state)
