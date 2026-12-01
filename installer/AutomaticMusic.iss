@@ -46,6 +46,7 @@ Source: "{#AppFiles}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs c
 
 [Icons]
 Name: "{autoprograms}\Automatic Music"; Filename: "{app}\AutomaticMusic.exe"; WorkingDir: "{app}"
+Name: "{autoprograms}\Automatic Music - Report a problem"; Filename: "{app}\AutomaticMusic.exe"; Parameters: "--report-problem"; WorkingDir: "{app}"
 Name: "{autodesktop}\Automatic Music"; Filename: "{app}\AutomaticMusic.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
