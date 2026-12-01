@@ -183,7 +183,7 @@ namespace AutomaticMusic
             layout.Controls.Add(new Label
             {
                 Dock = DockStyle.Fill, AutoSize = false,
-                Text = "GitHub issues are public and require a GitHub account. Click Copy or Save to send the reviewed report\r\nprivately to your support contact instead. No passwords, settings file or listening history are attached.",
+                Text = "GitHub issues are public and require a GitHub account. Click Copy or Save to send the reviewed report\r\nprivately to your support contact instead. No settings or listening-history files are attached. Review log text for secrets before sharing.",
                 ForeColor = Color.FromArgb(100, 67, 34)
             }, 0, 8);
             RefreshReport();
