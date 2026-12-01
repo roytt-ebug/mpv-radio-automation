@@ -169,6 +169,11 @@ namespace AutomaticMusic
             sidebarNote.Height = 52;
             sidebar.Controls.Add(navStack);
             sidebar.Controls.Add(sidebarNote);
+            Button reportShortcut = MakeButton("Report a problem", false, 142);
+            reportShortcut.Dock = DockStyle.Bottom;
+            reportShortcut.Height = 37;
+            reportShortcut.Click += delegate { OpenReportProblem(); };
+            sidebar.Controls.Add(reportShortcut);
             shell.Controls.Add(sidebar, 0, 1);
 
             content = new Panel { Dock = DockStyle.Fill, BackColor = Canvas, Padding = new Padding(26, 22, 26, 16) };
@@ -423,6 +428,11 @@ namespace AutomaticMusic
             maintenance.Controls.Add(openLogs);
             maintenance.Controls.Add(uninstallButton);
             AddStack(stack, maintenance, 42);
+            FlowLayoutPanel supportActions = MakeRow();
+            Button reportProblem = MakeButton("Report a problem…", true, 180);
+            reportProblem.Click += delegate { OpenReportProblem(); };
+            supportActions.Controls.Add(reportProblem);
+            AddStack(stack, supportActions, 43);
         }
 
         private async Task InitializeAsync()
@@ -786,6 +796,15 @@ namespace AutomaticMusic
                 item.Value.Font = new Font(Font, item.Key == key ? FontStyle.Bold : FontStyle.Regular);
             }
             pages[key].BringToFront();
+        }
+
+        private void OpenReportProblem()
+        {
+            try
+            {
+                using (var form = new ReportProblemForm(paths)) form.ShowDialog(this);
+            }
+            catch (Exception error) { ShowFailure(error); }
         }
 
         private void OpenLogFolder()
