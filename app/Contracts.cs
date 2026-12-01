@@ -7,7 +7,7 @@ namespace AutomaticMusic
     public static class Product
     {
         public const string Name = "Automatic Music";
-        public const string Version = "0.2.0-beta.1";
+        public const string Version = "0.2.0-beta.3";
         public const string WindowMutex = "AutomaticMusic.Desktop";
     }
 
