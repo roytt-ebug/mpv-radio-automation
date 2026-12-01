@@ -21,13 +21,18 @@ namespace AutomaticMusic
             bool startOnSetup = args.Length == 1 && args[0] == "--setup";
             try
             {
+                if (args.Length == 1 && args[0] == "--report-problem")
+                {
+                    Application.Run(new ReportProblemForm(paths));
+                    return 0;
+                }
                 backend = new RadioBackend(paths);
                 if (args.Length > 0 && !startOnSetup)
                 {
                     if (args[0] == "--run-session" && args.Length == 2) { backend.RunSession(args[1]); return 0; }
                     if (args[0] == "--stop" && args.Length == 1) { backend.Stop(); return 0; }
                     if (args[0] == "--uninstall" && args.Length == 1) { backend.Stop(); backend.RemoveOwnedTasks(); return 0; }
-                    throw new ArgumentException("Unknown command. Supported commands: --run-session morning|finisher, --stop, --uninstall.");
+                    throw new ArgumentException("Unknown command. Supported commands: --run-session morning|finisher, --stop, --uninstall, --report-problem.");
                 }
                 bool created;
                 using (Mutex mutex = new Mutex(true, Product.WindowMutex, out created))
@@ -51,7 +56,7 @@ namespace AutomaticMusic
                 TryLog(backend, paths, exception);
                 if (args.Length == 0 || startOnSetup)
                 {
-                    MessageBox.Show("Automatic Music could not start.\r\n\r\n" + exception.Message + "\r\n\r\nYour saved settings have not been reset.\r\nLog: " + paths.LogPath, Product.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Automatic Music could not start.\r\n\r\n" + exception.Message + "\r\n\r\nYour saved settings have not been reset.\r\nLog: " + paths.LogPath + "\r\n\r\nYou can also open the Start menu shortcut \"Automatic Music - Report a problem\".", Product.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 return 1;
             }
