@@ -122,6 +122,44 @@ internal static class AppBackendTests
         TestRollback();
         TestSettingsLoad();
         TestComponentReceipt();
+        TestSupportReport();
+    }
+
+    private static void TestSupportReport()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "automatic-music-report-test-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            Directory.CreateDirectory(root);
+            var paths = new AppPaths(root, root);
+            File.WriteAllText(paths.SettingsPath, "SETTINGS_PRIVATE_SHOULD_NOT_BE_COLLECTED");
+            File.WriteAllText(paths.LogPath, "Error in C:\\Users\\Flight Director\\AppData\\Local\\Automatic Music\r\n" +
+                "Playlist: https://www.youtube.com/playlist?list=PLsecret999\r\n" +
+                "Contact me@example.com\r\n" +
+                "Authorization: Bearer very-private-value\r\n" +
+                "password=my-private-password\r\n" +
+                "Failed to start player after request.\r\n");
+            File.WriteAllText(paths.LogPath + ".previous", "Last week's error on speaker output.\r\n");
+            string result = SupportReport.Build(paths, "When I pressed play, URL https://music.youtube.com/watch?list=PLpersonal did not load.");
+            Check(result.Contains("App version: " + Product.Version), "diagnostics include app version");
+            Check(result.Contains("Windows version:"), "diagnostics include OS build");
+            Check(result.Contains("Failed to start player"), "diagnostics retain error context");
+            Check(result.Contains("Last week's error"), "diagnostics include rotated log");
+            Check(result.Contains("[URL REDACTED]") && !result.Contains("PLsecret999") && !result.Contains("PLpersonal"), "diagnostics redact playlist URLs");
+            Check(!result.Contains("Flight Director") && result.Contains("[USER FOLDER]"), "diagnostics redact Windows profile");
+            Check(!result.Contains("me@example.com") && result.Contains("[EMAIL REDACTED]"), "diagnostics redact email addresses");
+            Check(!result.Contains("very-private-value") && !result.Contains("my-private-password"), "diagnostics redact common credentials");
+            Check(!result.Contains("SETTINGS_PRIVATE_SHOULD_NOT_BE_COLLECTED"), "diagnostics do not read settings.json");
+            Check(!SupportReport.Redact("api_key=abc123").Contains("abc123"), "API token redaction");
+            Check(SupportReport.NewIssueUrl == "https://github.com/roytt-ebug/mpv-radio-automation/issues/new", "diagnostics reference official project issues");
+            File.WriteAllText(paths.LogPath, "OLDER_MARKER\r\n" + new string('x', 64000) + "\r\nLATEST_MARKER");
+            result = SupportReport.Build(paths, "");
+            Check(!result.Contains("OLDER_MARKER") && result.Contains("LATEST_MARKER") && result.Contains("[Only the last 48 KB"), "diagnostics read bounded log tail");
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, true);
+        }
     }
 
     private static void TestConfiguration()
